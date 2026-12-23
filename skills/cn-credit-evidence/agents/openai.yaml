@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业信用查询与盖章材料"
+  short_description: "查询企业及法定代表人公开信用信息，核对认证材料并生成彩色打印版"
+  default_prompt: "用 $cn-credit-evidence 按我的清单核对企业及法定代表人信息，制作可盖章的 A4 横向彩色 PDF。"

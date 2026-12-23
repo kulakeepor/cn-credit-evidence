@@ -1,0 +1,29 @@
+只有需要在电脑上自行生成 PDF 时才读这一页。能直接导出成品的同事可跳过。
+
+方式一　不写命令
+用本地 WPS 演示或 PowerPoint 新建空白演示文稿，在页面设置中使用 A4 横向（29.7 厘米 × 21 厘米）。按助手给出的页码清单，每页插入同一查询的已脱敏截图，锁定纵横比，不裁掉条件和结果。上方注明网站、项号和实际编制时间，下方标注网址和页码。保存或导出为 PDF，检查最小字体、尾行和页边。
+也可把已脱敏的图片交给能读取文件、生成 PDF 的助手，使用 01 文件中的“已有截图，只做排版”口令。不要把未脱敏的截图发给其他人。
+
+方式二　使用附带的本地 Python 脚本复用标准 12 页排版
+适用于完整的 18 张分段 PNG。截图名称、每页内容和多页调整方法见 cn-credit-evidence 文件夹中的 references/print.md（可用文本编辑器打开）。脚本不自动截图、不判断内容是否正确、不遮盖证件号。请在本地将证件号两处遮盖固化到图片后再使用，不要仅在 PDF 上画黑框。
+
+准备工作
+1. 将整个工具包解压到本机可写的目录。打开和本说明同级的文件夹，确认能看到 cn-credit-evidence 文件夹。
+2. 在这一层新建名为 images 的文件夹，将已按名称整理好的 18 张 PNG 放入其中，不混入其他图片。保留原始色彩和完整结果。
+3. 需要 Python 3.10 或更新版本。请从 https://www.python.org/downloads/ 获取，或联系单位技术人员。以下只需选对应系统执行，首次装依赖需联网。若单位限制安装，请用方式一。
+
+Windows
+在文件资源管理器进入本说明所在文件夹，点击地址栏，输入 powershell 并回车。逐行复制以下命令，每行按回车确认。第一行如果低于 3.10，请先更新 Python。
+py -3 --version
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "reportlab>=4,<5" "pypdf>=6,<7" Pillow
+.\.venv\Scripts\python.exe .\cn-credit-evidence\scripts\print_evidence.py .\images .\evidence.pdf
+
+Mac
+打开“终端”，输入 cd 和一个空格，把本说明所在的文件夹拖进终端，按回车。再逐行运行以下命令。第一行如果低于 3.10，请先更新 Python。
+python3 --version
+python3 -m venv .venv
+.venv/bin/python -m pip install "reportlab>=4,<5" "pypdf>=6,<7" Pillow
+.venv/bin/python cn-credit-evidence/scripts/print_evidence.py images evidence.pdf
+
+两种系统都会把 evidence.pdf 保存到本说明所在目录。下次用同一台电脑和同一文件夹时，只需运行对应系统最后一行，并将输出改成未使用过的文件名。若提示缺少字体，请按 references/print.md 指定可嵌入的中文 TrueType 字体。不要把生成的 images、.venv、业务附件或结果 PDF 再打包转发。分享请直接用最初收到的外层 ZIP。
